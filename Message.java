@@ -1,76 +1,36 @@
+package com.mycompany.prog5121poep3;
 
-package part1;
-
-import java.util.Random;
-
+/**
+ *
+ * @author @Gaopalelwe
+ */
 public class Message {
 
-    private String messageID;
-    private int messageNumber;
     private String recipient;
-    private String message;
+    private String messageText;
+    private String messageID;
 
-    public Message(int messageNumber, String recipient, String message) {
-
-        this.messageNumber = messageNumber;
+    public Message(String recipient, String messageText) {
         this.recipient = recipient;
-        this.message = message;
+        this.messageText = messageText;
+        this.messageID = generateMessageID();
+    }
 
-        Random random = new Random();
-        long number = 1000000000L + (long)(random.nextDouble() * 9000000000L);
-
-        messageID = String.valueOf(number);
+    private String generateMessageID() {
+        return String.valueOf((int)(Math.random() * 1000000000));
     }
 
     public boolean checkRecipientCell() {
-        return recipient.startsWith("+27") && recipient.length() <= 12;
+        return recipient.matches("\\+27\\d{9}");
     }
 
-    public String checkMessageLength() {
-
-        if (message.length() <= 250) {
-            return "Message ready to send.";
-        }
-
-        int extra = message.length() - 250;
-
-        return "Message exceeds 250 characters by "
-                + extra + "; please reduce the size.";
+    public boolean checkMessageLength() {
+        return messageText.length() <= 250;
     }
 
-    public String createMessageHash() {
-
-        String[] words = message.split(" ");
-
-        return messageID.substring(0, 2)
-                + ":" + messageNumber
-                + ":" + words[0].toUpperCase()
-                + words[words.length - 1].toUpperCase();
-    }
-
-    public String sentMessage(int option) {
-
-        switch(option) {
-
-            case 1:
-                return "Message successfully sent.";
-
-            case 2:
-                return "Press 0 to delete the message.";
-
-            case 3:
-                return "Message successfully stored.";
-
-            default:
-                return "Invalid option.";
-        }
-    }
-
-    public String printMessage() {
-
-        return "Message ID: " + messageID
-                + "\nMessage Hash: " + createMessageHash()
-                + "\nRecipient: " + recipient
-                + "\nMessage: " + message;
+    public String sendMessage() {
+        return (checkRecipientCell() && checkMessageLength())
+                ? "Message sent successfully."
+                : "Message could not be sent.";
     }
 }

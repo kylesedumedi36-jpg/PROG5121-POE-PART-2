@@ -1,16 +1,17 @@
+package com.mycompany.prog5121poep3;
 
-package part1;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.Test;
-import static org.junit.Assert.*;
-
+/**
+ *
+ * @author @Gaopalelwe
+ */
 public class MessageTest {
 
     @Test
-    public void testRecipient() {
-
-        Message msg = new Message(1, "+27718693002", "Hello");
-
-        assertTrue(msg.checkRecipientCell());
+    public void testMessageLengthValid() {
+        Message m = new Message("+27843355044", "Hello");
+        assertTrue(m.checkMessageLength());
     }
 }

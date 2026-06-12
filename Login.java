@@ -1,33 +1,54 @@
+package com.mycompany.prog5121poep3;
 
-package part1;
-
+/**
+ *
+ * @author @Gaopalelwe
+ */
 public class Login {
 
-    private User currentUser;
+    private User registeredUser;
 
-    public String register(String firstName, String lastName,
-            String username, String password, String phone) {
-
-        currentUser = new User(firstName, lastName, username, password, phone);
-
-        return "Registration successful.";
+    public boolean checkUserName(String username) {
+        return username != null && username.contains("_") && username.length() <= 5;
     }
 
-    public String login(String username, String password) {
+    public boolean checkPasswordComplexity(String password) {
+        if (password == null || password.length() < 8) return false;
 
-        if (currentUser != null
-                && currentUser.getUsername().equals(username)
-                && currentUser.getPassword().equals(password)) {
+        boolean hasCapital = false, hasNumber = false, hasSpecial = false;
 
-            return "Welcome " + currentUser.getFirstName()
-                    + " " + currentUser.getLastName()
-                    + ", it is great to see you again.";
+        for (char c : password.toCharArray()) {
+            if (Character.isUpperCase(c)) hasCapital = true;
+            else if (Character.isDigit(c)) hasNumber = true;
+            else if (!Character.isLetterOrDigit(c)) hasSpecial = true;
         }
 
-        return "Username or password incorrect, please try again.";
+        return hasCapital && hasNumber && hasSpecial;
     }
 
-    public User getCurrentUser() {
-        return currentUser;
+    public boolean checkCellPhoneNumber(String number) {
+        return number != null && number.matches("\\+27\\d{9}");
+    }
+
+    public String registerUser(String first, String last, String user, String pass, String cell) {
+        if (checkUserName(user) && checkPasswordComplexity(pass) && checkCellPhoneNumber(cell)) {
+            registeredUser = new User(first, last, user, pass, cell);
+            return "Registration successful.";
+        }
+        return "Registration failed. Please check your details and try again.";
+    }
+
+    public boolean loginUser(String username, String password) {
+        return registeredUser != null &&
+               registeredUser.getUsername().equals(username) &&
+               registeredUser.getPassword().equals(password);
+    }
+
+    public String returnLoginStatus(String username, String password) {
+        if (loginUser(username, password)) {
+            return "Welcome " + registeredUser.getFirstName() + " " +
+                   registeredUser.getLastName() + ". It is great to see you again.";
+        }
+        return "Username or password is incorrect.";
     }
 }
